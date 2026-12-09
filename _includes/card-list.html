@@ -1,0 +1,16 @@
+{%- comment -%} Renders cards for include.posts, newest first, up to include.limit. {%- endcomment -%}
+{%- if include.posts.size > 0 %}
+<div class="cards">
+  {%- if include.limit %}
+  {%- for post in include.posts limit: include.limit %}
+  {% include card.html post=post %}
+  {%- endfor %}
+  {%- else %}
+  {%- for post in include.posts %}
+  {% include card.html post=post %}
+  {%- endfor %}
+  {%- endif %}
+</div>
+{%- else %}
+<p class="empty">Nothing here yet.</p>
+{%- endif %}

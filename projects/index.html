@@ -1,0 +1,12 @@
+---
+layout: default
+title: Projects
+---
+{%- assign projects = site.posts | where_exp: "p", "p.tags contains 'project'" -%}
+<section class="section page-top" aria-labelledby="list-h">
+  <div class="section-head">
+    <h1 class="page-title" id="list-h">Projects</h1>
+    <a href="https://github.com/Jae-Tress">All on GitHub</a>
+  </div>
+  {% include card-list.html posts=projects %}
+</section>

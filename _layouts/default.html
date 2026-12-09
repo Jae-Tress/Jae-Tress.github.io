@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page.title and page.url != "/" %}
+<title>{{ page.title | strip_html }} · Jae Tress</title>
+{%- else %}
+<title>Jae Tress</title>
+{%- endif %}
+<meta name="description" content="{{ page.summary | default: 'Jae Tress' | strip_html | escape }}">
+<meta name="theme-color" content="#15120f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#efece6" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="{{ page.title | default: 'Jae Tress' | strip_html | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page.image | default: '/assets/icon-512.png' | absolute_url }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+{% feed_meta %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/posts.css">
+</head>
+<body{% if page.remember %} data-remember="true"{% endif %}>
+<a class="skip" href="#main">Skip to content</a>
+<div class="haze" aria-hidden="true"></div>
+
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/" aria-label="jae tress, home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M57.79 19.5 L90.21 75.64 A9 9 0 0 1 82.41 89.14 L17.59 89.14 A9 9 0 0 1 9.79 75.64 L42.21 19.5 A9 9 0 0 1 57.79 19.5 Z M71 61.43 A21 21 0 1 0 29 61.43 A21 21 0 1 0 71 61.43 Z M60.5 61.43 A10.5 10.5 0 1 0 39.5 61.43 A10.5 10.5 0 1 0 60.5 61.43 Z"/></svg>
+      jae tress
+    </a>
+    <ul>
+      <li><a href="/projects/">projects</a></li>
+      <li><a href="/blog/">blog</a></li>
+      <li><a href="/#about">about</a></li>
+      <li><a href="/#contact">contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+{{ content }}
+  </main>
+
+  <footer class="foot">
+    <span class="mark">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M57.79 19.5 L90.21 75.64 A9 9 0 0 1 82.41 89.14 L17.59 89.14 A9 9 0 0 1 9.79 75.64 L42.21 19.5 A9 9 0 0 1 57.79 19.5 Z M71 61.43 A21 21 0 1 0 29 61.43 A21 21 0 1 0 71 61.43 Z M60.5 61.43 A10.5 10.5 0 1 0 39.5 61.43 A10.5 10.5 0 1 0 60.5 61.43 Z"/></svg>
+      <span class="mono">jaetress.com</span>
+    </span>
+    <span>© <span id="year">{{ site.time | date: "%Y" }}</span> Jae Tress</span>
+  </footer>
+</div>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-head">
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+      {%- if page.tags contains "project" %} · <a href="/projects/">project</a>{% else %} · <a href="/blog/">blog</a>{% endif %}
+    </p>
+    {%- if page.label %}
+    <p class="post-label">{{ page.label }}</p>
+    {%- endif %}
+    <h1>{{ page.title }}</h1>
+    {%- if page.summary %}
+    <p class="post-summary">{{ page.summary }}</p>
+    {%- endif %}
+    {%- if page.link %}
+    <a class="btn" href="{{ page.link }}"><span class="dot" aria-hidden="true"></span>Open project</a>
+    {%- endif %}
+  </header>
+  <div class="post-body">
+{{ content }}
+  </div>
+  <p class="post-back"><a href="{% if page.tags contains 'project' %}/projects/{% else %}/blog/{% endif %}">← All {% if page.tags contains 'project' %}projects{% else %}posts{% endif %}</a></p>
+</article>
