@@ -50,6 +50,14 @@ remember: true
       </div>
     </section>
 
+    <section class="section quote-wrap" aria-label="Quote">
+      <!-- Placeholder quote. Replace the words and the name, then delete "ph" from the class below to remove the dashed box. -->
+      <figure class="quote ph">
+        <blockquote><p>Any sufficiently advanced technology is indistinguishable from magic.</p></blockquote>
+        <figcaption>Arthur C. Clarke</figcaption>
+      </figure>
+    </section>
+
     {%- assign projects = site.posts | where_exp: "p", "p.tags contains 'project'" %}
     <section class="section" id="projects" aria-labelledby="projects-h">
       <div class="section-head">
